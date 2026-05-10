@@ -3,14 +3,14 @@ from starlette.middleware.base import BaseHTTPMiddleware
 import httpx
 import time
 
-YOUR_STUDENT_ID = "BSAI23048"
+ID = "BSAI23048"
 
 app = FastAPI()
 
 class StudentIDMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
         response = await call_next(request)
-        response.headers["X-Student-ID"] = YOUR_STUDENT_ID
+        response.headers["X-Student-ID"] = ID
         return response
 
 app.add_middleware(StudentIDMiddleware)
